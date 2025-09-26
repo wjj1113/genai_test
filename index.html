@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>작가와 직접 교감하는 예술 소비 플랫폼</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 80px 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            background: white;
+            color: #667eea;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        /* Problem Section */
+        .problem {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+
+        .problem h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 50px;
+            color: #2c3e50;
+        }
+
+        .problem-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .problem-item {
+            background: white;
+            padding: 30px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border-left: 5px solid #e74c3c;
+        }
+
+        .problem-item h3 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: #e74c3c;
+        }
+
+        .problem-item p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .data-insight {
+            background: #2c3e50;
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .data-insight h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .data-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #3498db;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.8;
+            margin-top: 10px;
+        }
+
+        /* Solution Section */
+        .solution {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .solution h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 60px;
+            color: #2c3e50;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .feature {
+            text-align: center;
+            padding: 40px 20px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            transition: transform 0.3s ease;
+        }
+
+        .feature:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature:nth-child(2) {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .feature:nth-child(3) {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+        .feature:nth-child(4) {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        .feature:nth-child(5) {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            color: #333;
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .feature h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .feature p {
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .keywords {
+            background: #f8f9fa;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .keywords h3 {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            color: #2c3e50;
+        }
+
+        .keyword-tags {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .keyword-tag {
+            background: #667eea;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+
+        .testimonials h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 60px;
+            color: #2c3e50;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+        }
+
+        .testimonial {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .testimonial::before {
+            content: '"';
+            font-size: 4rem;
+            color: #667eea;
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            font-family: serif;
+        }
+
+        .testimonial p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: #667eea;
+        }
+
+        /* CTA Section */
+        .final-cta {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            text-align: center;
+            padding: 100px 0;
+        }
+
+        .final-cta h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .final-cta p {
+            font-size: 1.3rem;
+            margin-bottom: 50px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .email-form {
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .email-input {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            min-width: 250px;
+        }
+
+        .email-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.3);
+        }
+
+        .submit-button {
+            background: #667eea;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .submit-button:hover {
+            background: #5a6fd8;
+            transform: translateY(-2px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .problem h2,
+            .solution h2,
+            .testimonials h2 {
+                font-size: 2rem;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .testimonial-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .final-cta h2 {
+                font-size: 2.2rem;
+            }
+
+            .email-form {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .email-input {
+                min-width: 100%;
+            }
+
+            .data-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            .hero {
+                padding: 60px 0;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .problem,
+            .solution,
+            .testimonials,
+            .final-cta {
+                padding: 60px 0;
+            }
+
+            .feature {
+                padding: 30px 15px;
+            }
+
+            .testimonial {
+                padding: 30px 20px;
+            }
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Loading animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section (Attention) -->
+    <section class="hero">
+        <div class="container">
+            <h1>작품만 보는 시대는 끝났습니다.<br>이제, 작가와 직접 교감하세요.</h1>
+            <p>스토리와 대화가 있는 예술 소비 플랫폼 — 지금, 새로운 아트 경험을 시작해보세요.</p>
+            <a href="#cta" class="cta-button">사전 알림 신청하기</a>
+        </div>
+    </section>
+
+    <!-- Problem Section (Interest) -->
+    <section class="problem">
+        <div class="container">
+            <h2>왜 아직도 작품 구매가 망설여질까요?</h2>
+            <div class="problem-list">
+                <div class="problem-item">
+                    <h3>🌍 글로벌 아트 플랫폼의 한계</h3>
+                    <p>작품은 보여주지만, 작가의 의도와 스토리는 알기 어렵습니다. 단순한 이미지 나열에 그쳐 진정한 예술 경험을 제공하지 못합니다.</p>
+                </div>
+                <div class="problem-item">
+                    <h3>📱 SNS의 신뢰성 문제</h3>
+                    <p>작가와 소통은 되지만, 거래와 신뢰성이 보장되지 않습니다. 개인 간 거래의 불안정성으로 인한 구매 부담이 큽니다.</p>
+                </div>
+                <div class="problem-item">
+                    <h3>🏛️ 국내 플랫폼의 기능 부족</h3>
+                    <p>단순 나열식 UX와 제한적인 기능으로, 렌탈·입체 작품 수요를 충족하지 못합니다. 사용자 경험이 기계적이고 몰입도가 떨어집니다.</p>
+                </div>
+            </div>
+            
+            <div class="data-insight">
+                <h3>📊 데이터가 말하는 현실</h3>
+                <div class="data-stats">
+                    <div class="stat">
+                        <div class="stat-number">44.8%</div>
+                        <div class="stat-label">오픈갤러리 매출 성장률<br>(2년 만에)</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">3대</div>
+                        <div class="stat-label">사용자 이탈 원인<br>저장기능·이벤트·고객지원</div>
+                    </div>
+                </div>
+                <p style="margin-top: 30px; font-size: 1.1rem; opacity: 0.9;">
+                    <strong>결론:</strong> 작품 + 스토리 + 신뢰성 있는 거래가 결합된 서비스가 필요합니다.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section (Desire) -->
+    <section class="solution">
+        <div class="container">
+            <h2>우리가 제안하는 솔루션</h2>
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">🎨</div>
+                    <h3>작가와 1:1 소통</h3>
+                    <p>Q&A, DM, 라이브를 통해 작품의 맥락을 직접 확인하고 작가의 의도를 이해하세요.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">📖</div>
+                    <h3>스토리 기반 전시</h3>
+                    <p>작업일지·비하인드 공개로 예술 경험의 몰입도를 강화하고 작품에 대한 깊은 이해를 얻으세요.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">💾</div>
+                    <h3>무제한 찜 & AI 추천</h3>
+                    <p>취향에 맞는 작품을 큐레이션 받고, 나만의 전시관을 구성해보세요.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🛒</div>
+                    <h3>안전한 거래 & 후기 공유</h3>
+                    <p>플랫폼 내 안전결제와 SNS 후기 공유 기능으로 신뢰할 수 있는 거래를 경험하세요.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🏠</div>
+                    <h3>렌탈 & 구독 서비스</h3>
+                    <p>카페·오피스·개인 공간에 작품을 쉽게 대여하고 교체하며 공간을 변화시켜보세요.</p>
+                </div>
+            </div>
+            
+            <div class="keywords">
+                <h3>✨ 핵심 키워드</h3>
+                <div class="keyword-tags">
+                    <span class="keyword-tag">스토리와 소통</span>
+                    <span class="keyword-tag">팬덤 경험</span>
+                    <span class="keyword-tag">렌탈/구독</span>
+                    <span class="keyword-tag">안정적 UX</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section (Desire 보강) -->
+    <section class="testimonials">
+        <div class="container">
+            <h2>실제 사용자 후기</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial">
+                    <p>작품만 보는 게 아니라, 작가의 생각을 직접 들으니 훨씬 공감되고 구매가 쉬워졌어요. 이제 집이 제 갤러리 같아요.</p>
+                    <div class="testimonial-author">— 김지은 (29세, 컬렉터)</div>
+                </div>
+                <div class="testimonial">
+                    <p>카페 분위기를 바꾸고 싶었는데, 렌탈 서비스로 손쉽게 작품을 교체할 수 있어서 만족합니다. 손님 반응도 좋아요.</p>
+                    <div class="testimonial-author">— 박성호 (45세, 카페 운영자)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section (Action) -->
+    <section class="final-cta" id="cta">
+        <div class="container">
+            <h2>예술 소비의 새로운 방식, 지금부터 함께하세요.</h2>
+            <p>지금 사전 알림을 신청하시면, 가장 먼저 새로운 아트 경험을 만나보실 수 있습니다.</p>
+            
+            <form class="email-form" action="https://formspree.io/f/xeoropvk" method="POST">
+                <input 
+                    type="email" 
+                    name="email" 
+                    class="email-input" 
+                    placeholder="이메일 주소를 입력해주세요" 
+                    required
+                >
+                <button type="submit" class="submit-button">사전 알림 신청하기</button>
+            </form>
+            
+            <div style="margin-top: 30px;">
+                <a href="#cta" class="cta-button" style="background: transparent; border: 2px solid white; color: white; margin-right: 20px;">내 공간을 갤러리로 바꿔보기</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Formspree 연동을 위한 스크립트
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const email = formData.get('email');
+            
+            // Formspree로 데이터 전송
+            fetch('https://formspree.io/f/xeoropvk', {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'Accept': 'application/json'
+                }
+            })
+            .then(response => {
+                if (response.ok) {
+                    alert('사전 알림 신청이 완료되었습니다! 곧 연락드리겠습니다.');
+                    this.reset();
+                } else {
+                    throw new Error('Network response was not ok');
+                }
+            })
+            .catch(error => {
+                alert('신청 중 오류가 발생했습니다. 다시 시도해주세요.');
+                console.error('Error:', error);
+            });
+        });
+
+        // 스크롤 애니메이션
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // 모든 섹션에 애니메이션 적용
+        document.querySelectorAll('section').forEach(section => {
+            section.classList.add('fade-in');
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
